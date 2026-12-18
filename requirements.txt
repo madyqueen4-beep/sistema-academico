@@ -1,5 +1,2 @@
 flask
 gunicorn
-supabase
-Pillow
-python-dotenv

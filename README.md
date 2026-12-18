@@ -1,65 +1,39 @@
 # Sistema Académico
 
-Aplicación Flask para registrar estudiantes, evaluar notas/asistencia y organizar evidencias fotográficas.
+Aplicación web desarrollada con Python y Flask para registrar estudiantes y evaluar sus notas y asistencia.
 
-## Funciones
+## Reglas de evaluación
 
-- Conserva las reglas académicas originales: asistencia mínima del 70 %, aprobación desde promedio 7 y recuperación desde promedio 5 hasta menos de 7.
-- Guarda estudiantes y evidencias en Supabase cuando se configuran sus variables de entorno.
-- Sube imágenes JPG, PNG y WEBP de hasta 5 MB a Supabase Storage.
-- Permite visualizar y eliminar las fotografías de la galería.
-- Permite proteger el panel con una contraseña de administrador.
+- Si la asistencia es menor al 70 %, reprueba por faltas.
+- Con asistencia suficiente, se calcula el promedio de medio ciclo y fin de ciclo.
+- Si el promedio es igual o superior a 7, aprueba.
+- Si el promedio es igual o superior a 5 y menor que 7, debe rendir recuperación.
+- Con nota de recuperación igual o superior a 7, aprueba; de lo contrario, reprueba.
+- Si el promedio es menor que 5, reprueba por notas.
 
 ## Archivos
 
 ```text
 sistema-academico/
+├── README.md
 ├── app.py
 ├── requirements.txt
-├── supabase_setup.sql
-├── .env.example
-├── README.md
 └── templates/
-    ├── index.html
-    └── login.html
+    └── index.html
 ```
-
-## Preparar Supabase
-
-1. Crea un proyecto en Supabase.
-2. Abre **SQL Editor**, crea una consulta y ejecuta todo el contenido de `supabase_setup.sql`.
-3. Abre **Storage**, crea un bucket llamado `evidencias` y configúralo como **Public**. Las imágenes de ese bucket podrán verse mediante sus enlaces públicos; no subas información privada.
-4. En los ajustes/API de tu proyecto copia la URL del proyecto y la clave secreta de servidor (`service_role` o equivalente). No uses ni publiques esa clave en HTML o GitHub.
-5. En Render, abre el servicio > **Environment** y añade las variables que se indican abajo.
-
-## Variables de entorno para Render
-
-| Key | Value |
-|---|---|
-| `SECRET_KEY` | Una clave larga y aleatoria para firmar sesiones Flask. |
-| `APP_PASSWORD` | Una contraseña que usarás para entrar al panel. |
-| `SUPABASE_URL` | URL de tu proyecto Supabase. |
-| `SUPABASE_SERVICE_ROLE_KEY` | Clave secreta de servidor de Supabase. No la compartas. |
-| `SUPABASE_BUCKET` | `evidencias` |
-
-No escribas estas claves en `app.py`, en `index.html` ni en GitHub. Configúralas únicamente en Environment de Render.
-
-## Configuración de Render
-
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `gunicorn app:app`
-- Root Directory: vacío (si `app.py` está en la raíz del repositorio).
-
-Después de guardar las variables de entorno, Render debe volver a desplegar el servicio.
 
 ## Ejecutar localmente
 
-1. Instala dependencias: `pip install -r requirements.txt`.
-2. Copia `.env.example` como `.env` y completa las variables con los datos de tu proyecto Supabase.
-3. Ejecuta `python app.py` y abre `http://127.0.0.1:5000`.
+1. Instalar dependencias: `pip install -r requirements.txt`
+2. Ejecutar: `python app.py`
+3. Abrir `http://127.0.0.1:5000` en el navegador.
 
-El modo sin Supabase solo sirve para demostración temporal: la sesión de estudiantes no es persistente y la galería no estará disponible.
+## Publicar en Render
 
-## Privacidad
+- Runtime: Python 3
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `gunicorn app:app`
 
-La aplicación se publica en Internet. Activa `APP_PASSWORD` en Render y usa datos ficticios para las pruebas. Las fotos dentro de un bucket público pueden ser vistas por otras personas que tengan o encuentren su URL. No subas documentos personales, cédulas, datos privados, ni fotos de otras personas sin permiso.
+La aplicación utiliza la sesión del navegador para conservar los registros mientras se realiza la prueba. No utiliza base de datos ni almacenamiento de archivos, porque no son requisitos de esta actividad.
+
+Aplicación publicada: https://sistema-academico-zsdj.onrender.com/
