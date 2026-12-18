@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sistema académico para registrar y evaluar estudiantes y organizar evidencias fotográficas.">
+  <meta name="description" content="Sistema académico para registrar y evaluar las notas y asistencia de estudiantes.">
   <title>Sistema Académico</title>
   <style>
     :root {
       --ink: #17233b; --muted: #66758d; --line: #e5eaf2; --paper: #fff;
       --back: #f3f6fb; --blue: #3159c9; --blue-dark: #2446a8;
-      --green: #16845b; --red: #c44747; --amber: #a76b12;
-      --shadow: 0 12px 32px rgba(29, 49, 85, .07);
+      --green: #16845b; --red: #c44747; --shadow: 0 12px 32px rgba(29,49,85,.07);
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--back); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -18,45 +17,33 @@
     .topbar-inner, main { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
     .brand { display: flex; align-items: center; gap: 13px; }
     .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: rgba(255,255,255,.13); font-size: 21px; }
-    h1 { margin: 0; font-size: clamp(21px, 3vw, 27px); letter-spacing: -.5px; }
+    h1 { margin: 0; font-size: clamp(21px,3vw,27px); letter-spacing: -.5px; }
     .topbar p { margin: 4px 0 0; color: #cbd6ef; font-size: 13px; }
-    .topbar-row { display:flex; justify-content:space-between; align-items:center; gap:15px; }
-    .logout-form { margin:0; }
-    .logout-btn { border:1px solid rgba(255,255,255,.35); color:white; background:rgba(255,255,255,.10); padding:9px 12px; border-radius:9px; cursor:pointer; font:inherit; font-size:12px; font-weight:700; }
     main { padding: 28px 0 42px; }
     .intro { margin-bottom: 19px; }
     .intro h2 { margin: 0 0 6px; font-size: 20px; }
     .intro p { color: var(--muted); margin: 0; line-height: 1.5; font-size: 14px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
-    .stat, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 20px 0; }
+    .stat,.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); }
     .stat { padding: 17px 19px; display: flex; justify-content: space-between; align-items: center; }
     .stat-label { color: var(--muted); font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .6px; }
     .stat-value { font-size: 29px; font-weight: 760; margin-top: 5px; }
     .stat-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: #edf2ff; color: var(--blue); font-size: 19px; }
     .stat.approved .stat-icon { background: #e9f7f0; color: var(--green); }
     .stat.failed .stat-icon { background: #fff0f0; color: var(--red); }
-    .content-grid { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .content-grid { display: grid; grid-template-columns: 350px minmax(0,1fr); gap: 18px; align-items: start; }
     .panel { padding: 21px; }
     .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
     .panel-heading h3 { font-size: 16px; margin: 0; }
-    .step { color: var(--blue); background: #edf2ff; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 750; white-space:nowrap; }
+    .step { color: var(--blue); background: #edf2ff; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 750; }
     label { display: block; margin: 13px 0 6px; color: #35445e; font-size: 12px; font-weight: 700; }
-    input, textarea { width: 100%; border: 1px solid #dce3ee; border-radius: 10px; padding: 11px 12px; color: var(--ink); background: #fff; font: inherit; font-size: 14px; outline: none; transition: border .15s, box-shadow .15s; }
-    input:focus, textarea:focus { border-color: #7591e3; box-shadow: 0 0 0 3px rgba(49,89,201,.11); }
-    input::placeholder, textarea::placeholder { color: #a0aabd; }
-    input:disabled { background:#f1f3f7; }
-    textarea { min-height:78px; resize:vertical; }
-    .field-hint { color: #8490a3; font-size: 11px; margin: 5px 1px 0; line-height:1.5; }
-    .recovery-box { margin-top: 15px; padding: 13px; border: 1px solid #f0d7a9; border-radius: 12px; background: #fff9ed; }
-    .recovery-box strong { display: block; font-size: 12px; color: #80520c; }
-    .recovery-box p { color: #8c6a34; font-size: 11px; margin: 4px 0 0; line-height: 1.45; }
-    .hidden { display: none; }
-    .primary-btn, .secondary-btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 10px; padding: 12px 15px; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; text-decoration: none; transition: background .15s, transform .15s; }
+    input { width: 100%; border: 1px solid #dce3ee; border-radius: 10px; padding: 11px 12px; color: var(--ink); background: #fff; font: inherit; font-size: 14px; outline: none; }
+    input:focus { border-color: #7591e3; box-shadow: 0 0 0 3px rgba(49,89,201,.11); }
+    .field-hint { color: #8490a3; font-size: 11px; margin: 5px 1px 0; }
+    .primary-btn,.secondary-btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 10px; padding: 12px 15px; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; text-decoration: none; }
     .primary-btn { width: 100%; margin-top: 19px; background: var(--blue); color: #fff; }
-    .primary-btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .primary-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .primary-btn:hover { background: var(--blue-dark); }
     .secondary-btn { background: #f0f3f8; color: #42516b; }
-    .secondary-btn:hover { background: #e5eaf2; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 660px; }
     th { background: #f7f9fc; color: #718099; text-align: left; padding: 11px 10px; font-size: 10px; letter-spacing: .55px; text-transform: uppercase; white-space: nowrap; }
@@ -85,43 +72,18 @@
     .pending .pending-field { flex: 1; }
     .pending label { margin-top: 0; }
     .pending .primary-btn { width: auto; margin: 0; white-space: nowrap; }
-    .note { border:1px solid #dce6fa; background:#f5f8ff; color:#435675; border-radius:11px; padding:11px 13px; font-size:11px; line-height:1.5; margin:0 0 15px; }
-    .note.warning { border-color:#f0d7a9; background:#fff9ed; color:#80520c; }
-    .evidence-panel { margin-top:18px; }
-    .upload-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 13px; }
-    .upload-grid .wide { grid-column:1/-1; }
-    .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; margin-top:18px; }
-    .photo-card { overflow:hidden; border:1px solid var(--line); border-radius:13px; background:#fff; }
-    .photo-card img { width:100%; height:155px; object-fit:cover; display:block; background:#edf1f7; }
-    .photo-body { padding:11px; }
-    .photo-body strong { display:block; font-size:13px; overflow-wrap:anywhere; }
-    .photo-body p { color:var(--muted); font-size:11px; line-height:1.45; margin:5px 0 10px; overflow-wrap:anywhere; }
-    .photo-delete { border:0; background:#fff0f0; color:#a83e3e; padding:8px 10px; border-radius:8px; cursor:pointer; font:inherit; font-size:11px; font-weight:700; }
-    .gallery-empty { color:var(--muted); font-size:12px; text-align:center; padding:22px 8px; border:1px dashed #d8e0ec; border-radius:12px; margin-top:16px; }
     footer { text-align: center; padding: 21px 10px; color: #8b97a9; font-size: 11px; }
-    @media (max-width: 850px) { .content-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) {
-      .topbar { padding: 18px 0; } main { padding-top: 21px; }
-      .topbar-row { align-items:flex-start; }
-      .stats { gap: 8px; } .stat { padding: 12px 10px; align-items: flex-start; }
-      .stat-label { font-size: 9px; } .stat-value { font-size: 23px; } .stat-icon { display: none; }
-      .panel { padding: 16px; } .pending form { display: block; }
-      .pending .primary-btn { width: 100%; margin-top: 10px; }
-      .table-footer { align-items: flex-start; flex-direction: column; }
-      .upload-grid { grid-template-columns:1fr; } .upload-grid .wide { grid-column:auto; }
-    }
+    @media (max-width:850px) { .content-grid { grid-template-columns: 1fr; } }
+    @media (max-width:560px) { .topbar { padding: 18px 0; } main { padding-top: 21px; } .stats { gap: 8px; } .stat { padding: 12px 10px; align-items: flex-start; } .stat-label { font-size: 9px; } .stat-value { font-size: 23px; } .stat-icon { display: none; } .panel { padding: 16px; } .pending form { display: block; } .pending .primary-btn { width: 100%; margin-top: 10px; } .table-footer { align-items: flex-start; flex-direction: column; } }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner topbar-row">
+    <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">▦</div>
         <div><h1>Sistema Académico</h1><p>Registro y evaluación de estudiantes</p></div>
       </div>
-      {% if password_protegida %}
-        <form class="logout-form" method="POST" action="{{ url_for('logout') }}"><button class="logout-btn" type="submit">Cerrar sesión</button></form>
-      {% endif %}
     </div>
   </header>
 
@@ -132,17 +94,12 @@
     </section>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}<div class="flash-list" aria-live="polite">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% if messages %}
+        <div class="flash-list" aria-live="polite">
+          {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
     {% endwith %}
-
-    {% if persistente %}
-      <div class="note">Los registros académicos y las fotografías se guardan en Supabase y permanecen disponibles después de reiniciar Render.</div>
-    {% else %}
-      <div class="note warning">Modo de demostración temporal: Supabase todavía no está configurado. Los registros de estudiantes solo duran en esta sesión y no se pueden guardar fotografías.</div>
-    {% endif %}
-    {% if not password_protegida %}
-      <div class="note warning">Aviso: la página no tiene contraseña de administrador. No ingreses nombres reales, notas privadas ni fotografías personales mientras esté pública.</div>
-    {% endif %}
 
     <section class="stats" aria-label="Resumen de estudiantes">
       <div class="stat"><div><div class="stat-label">Total de estudiantes</div><div class="stat-value">{{ total }}</div></div><div class="stat-icon" aria-hidden="true">♙</div></div>
@@ -165,8 +122,8 @@
           <label for="asistencia">Porcentaje de asistencia</label>
           <input id="asistencia" name="asistencia" type="number" min="0" max="100" step="0.01" placeholder="0 a 100" required {% if pendientes %}disabled{% endif %}>
           <div class="field-hint">La asistencia mínima para continuar con la evaluación es 70 %.</div>
-          <div id="recovery-hint" class="recovery-box hidden"><strong>Este promedio requiere recuperación.</strong><p>Después de evaluar al estudiante, la página solicitará la nota de recuperación para completar el registro.</p></div>
-          <button class="primary-btn" type="submit" {% if pendientes %}disabled{% endif %}>＋ Agregar estudiante</button>
+          <div id="recovery-hint" class="pending" hidden><h4>Este promedio requiere recuperación.</h4><p>Después de evaluar al estudiante, la página solicitará su nota de recuperación.</p></div>
+          <button class="primary-btn" type="submit" {% if pendientes %}disabled style="opacity:.5;cursor:not-allowed;"{% endif %}>＋ Agregar estudiante</button>
         </form>
       </div>
 
@@ -175,74 +132,55 @@
         {% if pendientes %}
           <div class="pending">
             <h4>Prueba de recuperación pendiente: {{ pendientes.nombre }}</h4>
-            <p>Promedio: {{ '%.2f'|format(pendientes.promedio) }}. Ingrese la nota de recuperación para registrar su resultado.</p>
+            <p>Promedio: {{ '%.2f'|format(pendientes.promedio) }}. Ingrese la nota de recuperación para registrar el resultado.</p>
             <form method="POST" action="{{ url_for('confirmar_recuperacion') }}">
               <div class="pending-field"><label for="nota_recuperacion">Nota de recuperación (0 a 10)</label><input id="nota_recuperacion" name="nota_recuperacion" type="number" min="0" max="10" step="0.01" placeholder="Ej. 8" required></div>
               <button class="primary-btn" type="submit">Guardar recuperación</button>
             </form>
           </div>
         {% endif %}
+
         {% if estudiantes %}
-          <div class="table-wrap"><table>
-            <thead><tr><th>#</th><th>Nombre</th><th>Medio ciclo</th><th>Fin ciclo</th><th>Asistencia</th><th>Promedio</th><th>Recuperación</th><th>Estado / resultado</th></tr></thead>
-            <tbody>{% for estudiante in estudiantes %}<tr>
-              <td>{{ loop.index }}</td><td class="student-name">{{ estudiante.nombre }}</td>
-              <td>{{ '%.2f'|format(estudiante.medio_ciclo) }}</td><td>{{ '%.2f'|format(estudiante.fin_ciclo) }}</td>
-              <td>{{ '%.2f'|format(estudiante.asistencia) }}%</td>
-              <td>{% if estudiante.promedio is not none %}{{ '%.2f'|format(estudiante.promedio) }}{% else %}—{% endif %}</td>
-              <td>{% if estudiante.recuperacion is not none %}{{ '%.2f'|format(estudiante.recuperacion) }}{% else %}No aplica{% endif %}</td>
-              <td>{% if estudiante.aprobado %}<span class="status approved">{{ estudiante.estado }}</span>{% elif 'recuperación' in estudiante.estado %}<span class="status recovery">{{ estudiante.estado }}</span>{% else %}<span class="status failed">{{ estudiante.estado }}</span>{% endif %}</td>
-            </tr>{% endfor %}</tbody>
-          </table></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Nombre</th><th>Medio ciclo</th><th>Fin ciclo</th><th>Asistencia</th><th>Promedio</th><th>Recuperación</th><th>Estado / resultado</th></tr></thead>
+              <tbody>
+                {% for estudiante in estudiantes %}
+                  <tr>
+                    <td>{{ loop.index }}</td><td class="student-name">{{ estudiante.nombre }}</td>
+                    <td>{{ '%.2f'|format(estudiante.medio_ciclo) }}</td><td>{{ '%.2f'|format(estudiante.fin_ciclo) }}</td>
+                    <td>{{ '%.2f'|format(estudiante.asistencia) }}%</td>
+                    <td>{% if estudiante.promedio is not none %}{{ '%.2f'|format(estudiante.promedio) }}{% else %}—{% endif %}</td>
+                    <td>{% if estudiante.recuperacion is not none %}{{ '%.2f'|format(estudiante.recuperacion) }}{% else %}No aplica{% endif %}</td>
+                    <td>{% if estudiante.aprobado %}<span class="status approved">{{ estudiante.estado }}</span>{% elif 'recuperación' in estudiante.estado %}<span class="status recovery">{{ estudiante.estado }}</span>{% else %}<span class="status failed">{{ estudiante.estado }}</span>{% endif %}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span>Se muestran los estudiantes ingresados durante esta sesión de prueba.</span>
+            <form method="POST" action="{{ url_for('index') }}" onsubmit="return confirm('¿Desea borrar todos los resultados de esta sesión?');"><input type="hidden" name="accion" value="limpiar"><button class="secondary-btn" type="submit">Limpiar resultados</button></form>
+          </div>
         {% else %}
           <div class="empty"><div class="empty-icon" aria-hidden="true">▤</div><strong>Aún no hay estudiantes registrados</strong><span>Complete el formulario para agregar el primer estudiante.</span></div>
         {% endif %}
-        <div class="table-footer">
-          <span>{% if persistente %}Registros guardados en la base de datos.{% else %}Se muestran los estudiantes ingresados en esta sesión.{% endif %}</span>
-          {% if estudiantes %}<form method="POST" action="{{ url_for('index') }}" onsubmit="return confirm('¿Desea borrar todos los resultados de estudiantes?');"><input type="hidden" name="accion" value="limpiar"><button class="secondary-btn" type="submit">Limpiar resultados</button></form>{% endif %}
-        </div>
       </div>
-    </section>
-
-    <section class="panel evidence-panel">
-      <div class="panel-heading"><h3>Evidencias fotográficas</h3><span class="step">GALERÍA</span></div>
-      {% if persistente %}
-        <p class="field-hint">Sube fotografías del proyecto en formato JPG, PNG o WEBP. Tamaño máximo: 5 MB por imagen.</p>
-        <form method="POST" action="{{ url_for('subir_evidencia') }}" enctype="multipart/form-data">
-          <div class="upload-grid">
-            <div><label for="titulo">Título de la fotografía</label><input id="titulo" name="titulo" type="text" maxlength="100" placeholder="Ej. Página principal del sistema" required></div>
-            <div><label for="imagen">Seleccionar fotografía</label><input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp" required></div>
-            <div class="wide"><label for="descripcion">Descripción (opcional)</label><textarea id="descripcion" name="descripcion" maxlength="300" placeholder="Describe brevemente lo que muestra la evidencia."></textarea></div>
-          </div>
-          <button class="primary-btn" type="submit" style="max-width:250px;">＋ Subir fotografía</button>
-        </form>
-        {% if evidencias %}
-          <div class="gallery">{% for foto in evidencias %}
-            <article class="photo-card">
-              <a href="{{ foto.image_url }}" target="_blank" rel="noopener noreferrer"><img src="{{ foto.image_url }}" alt="{{ foto.titulo }}" loading="lazy"></a>
-              <div class="photo-body"><strong>{{ foto.titulo }}</strong>{% if foto.descripcion %}<p>{{ foto.descripcion }}</p>{% endif %}
-                <form method="POST" action="{{ url_for('eliminar_evidencia', evidencia_id=foto.id) }}" onsubmit="return confirm('¿Deseas eliminar esta fotografía?');"><button class="photo-delete" type="submit">Eliminar fotografía</button></form>
-              </div>
-            </article>
-          {% endfor %}</div>
-        {% else %}<div class="gallery-empty">Todavía no hay fotografías. Sube la primera evidencia del proyecto.</div>{% endif %}
-      {% else %}
-        <div class="gallery-empty">La galería estará disponible cuando se configure Supabase en Render.</div>
-      {% endif %}
     </section>
     <footer>Sistema Académico · Evaluación según notas y porcentaje de asistencia</footer>
   </main>
+
   <script>
-    // Solo muestra un aviso visual; la evaluación definitiva se realiza en Python.
+    // El aviso es visual; la evaluación definitiva se realiza en Python.
     const medio = document.getElementById('medio_ciclo');
     const fin = document.getElementById('fin_ciclo');
     const asistencia = document.getElementById('asistencia');
     const aviso = document.getElementById('recovery-hint');
     function actualizarAviso() {
-      const m = Number(medio.value), f = Number(fin.value), a = Number(asistencia.value);
       const datosCompletos = medio.value !== '' && fin.value !== '' && asistencia.value !== '';
-      const promedio = (m + f) / 2;
-      aviso.classList.toggle('hidden', !(datosCompletos && a >= 70 && promedio >= 5 && promedio < 7));
+      const promedio = (Number(medio.value) + Number(fin.value)) / 2;
+      const asistenciaValida = Number(asistencia.value) >= 70;
+      aviso.hidden = !(datosCompletos && asistenciaValida && promedio >= 5 && promedio < 7);
     }
     [medio, fin, asistencia].forEach(campo => campo.addEventListener('input', actualizarAviso));
   </script>
